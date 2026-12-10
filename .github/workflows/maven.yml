@@ -6,8 +6,12 @@ on:
   workflow_dispatch:
 
 jobs:
-  job-fatjar:
-    runs-on: ubuntu-latest
+  example_matrix:
+    strategy:
+      matrix:
+        version: [25, 21]
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10     
     steps:
     - name: Git-Repo auschecken
@@ -15,7 +19,7 @@ jobs:
     - name: JDK einrichten
       uses: actions/setup-java@v6
       with:
-        java-version: 25
+        java-version: ${{matrix.version}}
         distribution: 'temurin'
         cache: maven
     - name: Maven-Wrapper ausführbar machen
